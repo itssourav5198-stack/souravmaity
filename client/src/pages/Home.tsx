@@ -18,6 +18,7 @@ import {
   X,
 } from "lucide-react";
 import { CountUp, Marquee, ParallaxImg, ScrollBar, TimelineLine } from "@/components/Motion";
+import Scene from "@/components/Scene";
 import CinematicHero from "@/components/CinematicHero";
 
 const navItems = [
@@ -43,42 +44,42 @@ const songProjects = [
     title: "Qareebiyan",
     category: "Romance / 01",
     description: "A modern take on love — emotional, relatable, and soulful.",
-    image: "/images/Qareebiyaan_4cc25132.png",
+    image: "/images/Qareebiyaan_4cc25132.webp",
     url: "https://www.youtube.com/results?search_query=Qareebiyan+Mr.+Lyricist",
   },
   {
     title: "She / Her",
     category: "Love / 02",
     description: "When she is your all — a heartfelt tribute to love and devotion.",
-    image: "/images/she_c8060585.png",
+    image: "/images/she_c8060585.webp",
     url: "https://www.youtube.com/results?search_query=She+Her+Mr.+Lyricist",
   },
   {
     title: "Nishaan",
     category: "Concept / 03",
     description: "The age of darkness unfolds — a powerful, atmospheric composition.",
-    image: "/images/nishaan_e423bef8.png",
+    image: "/images/nishaan_e423bef8.webp",
     url: "https://www.youtube.com/results?search_query=Nishaan+Mr.+Lyricist",
   },
   {
     title: "DharamYuddha",
     category: "Concept / 04",
     description: "A warrior's song and a powerful historical memory.",
-    image: "/images/dharamyuddha_44ec84d5.png",
+    image: "/images/dharamyuddha_44ec84d5.webp",
     url: "https://www.youtube.com/results?search_query=DharamYuddha+Mr.+Lyricist",
   },
   {
     title: "Last Sunrise",
     category: "Phonk / 05",
     description: "Indian-style phonk shaped by the tension of Mahabharata.",
-    image: "/images/sunrise.png",
+    image: "/images/sunrise.webp",
     url: "https://www.youtube.com/results?search_query=Last+Sunrise+Mr.+Lyricist",
   },
   {
     title: "Montagem Tambor",
     category: "Phonk / 06",
     description: "Brazilian phonk for the late-night archive.",
-    image: "/images/montagem.png",
+    image: "/images/montagem.webp",
     url: "https://www.youtube.com/results?search_query=Montagem+tambor+Mr.+Lyricist",
   },
 ];
@@ -87,7 +88,7 @@ const webProjects = [
   {
     title: "LyroWeb Solution",
     label: "Agency / 01",
-    image: "/images/solution_c47663a0.png",
+    image: "/images/solution_c47663a0.webp",
     url: "https://lyroweb.durablesites.com/",
     description: "Digital services agency delivering web design, app development, and branded digital content for local businesses.",
   },
@@ -101,14 +102,14 @@ const webProjects = [
   {
     title: "Sohima Production",
     label: "Studio / 03",
-    image: "/images/sohima_064fe989.png",
+    image: "/images/sohima_064fe989.webp",
     url: "https://sohima-production.vercel.app/",
     description: "A cinematic content studio for original books, audiobooks, animated adaptations, and production workflows.",
   },
   {
     title: "Mr. Lyricist Distribution",
     label: "Platform / 04",
-    image: "/images/label_a4cfc7eb.png",
+    image: "/images/label_a4cfc7eb.webp",
     url: "https://mr-lyricist-distributor.vercel.app/",
     description: "Artist-facing music distribution portal with releases, status tracking, rights support, and artist relations.",
   },
@@ -279,6 +280,8 @@ export default function Home() {
       <CinematicHero />
       <Marquee />
 
+      <Scene word="Story" img="/images/me-cutout.webp" cut />
+
       <section id="about" className="content-section about-section">
         <Reveal><SectionTitle index="01" eyebrow="Profile" title="Creative at heart," italic="technical by craft." /></Reveal>
         <div className="about-layout">
@@ -348,6 +351,8 @@ export default function Home() {
         </div>
       </section>
 
+      <Scene word="Work" img="/images/sohima_064fe989.webp" />
+
       <section id="work" className="content-section projects-section">
         <Reveal><SectionTitle index="05" eyebrow="Selected digital work" title="Built for" italic="momentum." /></Reveal>
         <div className="projects-grid">
@@ -359,6 +364,8 @@ export default function Home() {
           </Reveal>)}
         </div>
       </section>
+
+      <Scene word="Music" img="/images/Qareebiyaan_4cc25132.webp" />
 
       <section id="music" className="content-section music-section">
         <Reveal><SectionTitle index="06" eyebrow="Discography" title="Songs with a" italic="story." /></Reveal>
@@ -394,6 +401,8 @@ export default function Home() {
         </div>
         <Reveal className="domain-note" delay={0.12}><span>Website running charge</span><strong>.com service — ₹3,001 / year</strong><p>Includes annual domain registration and renewal.</p></Reveal>
       </section>
+
+      <Scene word="Hello" img="/images/me-cutout.webp" cut />
 
       <section id="contact" className="contact-section">
         <Reveal><p className="eyebrow">Contact / 09</p><h2>Have a brief?<br /><em>Let&apos;s make it move.</em></h2></Reveal>

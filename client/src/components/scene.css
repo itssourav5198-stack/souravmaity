@@ -1,0 +1,23 @@
+.scene { position: relative; height: 190vh; background: #0b0503; }
+.scene-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; place-items: center; background: #0b0503; }
+.scene-stage > * { grid-area: 1 / 1; }
+.scene-bg { width: 100%; height: 100%; object-fit: cover; filter: blur(28px) brightness(.35) sepia(.8); }
+.scene-word { align-self: start; margin-top: 30svh; color: #fdf0dc; font: 800 min(34vw, 40svh)/1 "Bricolage Grotesque", sans-serif; letter-spacing: -.05em; }
+.scene-subject { position: relative; width: min(76vw, 60svh); margin-top: 16svh; box-shadow: 0 40px 80px #000, 0 0 60px rgba(255,160,70,.35); }
+.scene-subject.cut { width: min(110vw, 72svh); align-self: end; margin: 0; box-shadow: none; filter: drop-shadow(0 0 22px rgba(255,160,70,.45)); }
+.scene-stage::after { content: ""; position: absolute; inset: 0; background: radial-gradient(70% 55% at 50% 45%, transparent 40%, rgba(5,2,1,.85)); pointer-events: none; }
+.scene-near { position: relative; z-index: 2; width: 100%; height: 100%; pointer-events: none; color: #e39a52; font: 700 clamp(60px, 12vw, 150px)/1 sans-serif; }
+.scene-near span { position: absolute; filter: blur(7px); opacity: .7; }
+.scene-near span:nth-child(1) { left: 5%; top: 62%; }
+.scene-near span:nth-child(2) { right: 7%; top: 30%; filter: blur(4px); }
+.scene-near span:nth-child(3) { right: -3%; top: 80%; filter: blur(10px); }
+
+/* low-key lighting across the whole page */
+:root { --paper: #120905; --ink: #fdf0dc; --background: #0b0503; --card: #1a0e07; }
+.content-section, .contact-section, .education-section, .footer { background: radial-gradient(90% 600px at 50% 0, #3a1d0b 0, transparent 70%), #0d0603 !important; color: #fdf0dc; }
+.content-section p, .content-section li, .content-section .eyebrow, .timeline-date { color: #cdb9a0 !important; }
+.project-card, .song-card, .price-card { background: #1a0e07 !important; color: #fdf0dc; }
+.price-card.featured { outline: 2px solid #e39a52; }
+.is-cut .scene-word { margin-top: 45svh; }
+.content-section h2, .content-section h3, .content-section strong, .price-card h3, .price-card strong, .price-card .price-tier, .price-card .text-action { color: #fdf0dc !important; }
+.content-section h2 em { color: #e39a52; }

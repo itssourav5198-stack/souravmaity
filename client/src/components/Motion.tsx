@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, useInView, useScroll, useSpring, useTransform } from "framer-motion";
 import "./motion.css";
+import "./scene.css";
 
 export function ScrollBar() {
   const { scrollYProgress } = useScroll();
