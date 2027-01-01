@@ -17,6 +17,7 @@ import {
   Play,
   X,
 } from "lucide-react";
+import CinematicHero from "@/components/CinematicHero";
 
 const navItems = [
   ["01", "About", "about"],
@@ -272,37 +273,7 @@ export default function Home() {
         <a href="#contact" onClick={closeMenu}>Get in touch <ArrowDownRight size={18} /></a>
       </div>
 
-      <section id="top" className="hero">
-        <div className="hero-grain" />
-        <div className="hero-rail hero-rail-left">INDEPENDENT CREATIVE — GURGAON, INDIA</div>
-        <div className="hero-rail hero-rail-right">DIGITAL / MUSIC / DESIGN</div>
-        <div className="hero-copy">
-          <motion.p className="availability" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.1 }}>
-            <span /> Available for independent work
-          </motion.p>
-          <motion.h1 initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.16, ease: [0.23, 1, 0.32, 1] }}>
-            Sourav<br /><em>Maity</em>
-          </motion.h1>
-          <motion.p className="hero-statement" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.7, delay: 0.38 }}>
-            Blending code, creativity and music into digital work with a pulse.
-          </motion.p>
-          <motion.div className="role-list" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.5 }}>
-            {['AI creator', 'Web designer', 'Songwriter', 'Digital artist', 'Poster designer'].map((role) => <span key={role}>{role}</span>)}
-          </motion.div>
-          <motion.div className="hero-actions" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.62 }}>
-            <a className="button button-inverted" href="#work">Browse archive <ArrowDownRight size={17} /></a>
-            <a className="text-action" href="#contact">Start a project <ArrowDownRight size={17} /></a>
-          </motion.div>
-        </div>
-        <motion.div className="hero-image-wrap" initial={{ opacity: 0, clipPath: "inset(100% 0 0 0)" }} animate={{ opacity: 1, clipPath: "inset(0 0 0 0)" }} transition={{ duration: 1.05, delay: 0.18, ease: [0.77, 0, 0.175, 1] }}>
-          <img src="/images/me_8412c43d.png" alt="Sourav Maity" className="hero-image" />
-          <div className="hero-image-index">PORTRAIT / 2026</div>
-          <div className="hero-image-stamp">SM</div>
-        </motion.div>
-        <motion.a className="scroll-cue" href="#about" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9 }}>
-          <span>Scroll to enter</span><ArrowDownRight size={18} />
-        </motion.a>
-      </section>
+      <CinematicHero />
 
       <section id="about" className="content-section about-section">
         <Reveal><SectionTitle index="01" eyebrow="Profile" title="Creative at heart," italic="technical by craft." /></Reveal>
