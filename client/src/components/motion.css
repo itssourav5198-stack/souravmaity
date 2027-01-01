@@ -1,0 +1,12 @@
+.scroll-bar { position: fixed; inset: 0 0 auto; height: 3px; background: #e39a52; transform-origin: left; z-index: 60; }
+.marquee { overflow: hidden; padding: 36px 0; background: #0b0503; color: #fdf0dc; }
+.marquee p { margin: 0; white-space: nowrap; width: max-content; font: 800 clamp(44px, 9vw, 120px)/1.15 "Bricolage Grotesque", sans-serif; }
+.marquee .marquee-outline { color: transparent; -webkit-text-stroke: 1.5px #e39a52; }
+.section-heading h2 em, .contact-section h2 em { color: #e39a52; }
+.timeline { position: relative; }
+.timeline-line { position: absolute; left: -14px; top: 0; bottom: 0; width: 2px; background: rgba(227,154,82,.18); }
+.timeline-line i { position: absolute; inset: 0; background: #e39a52; transform-origin: top; }
+.project-card, .song-card, .price-card { transition: box-shadow .3s; }
+.project-card:hover, .song-card:hover, .price-card:hover { box-shadow: 0 18px 50px rgba(227,154,82,.25); }
+.song-art img { transition: transform .6s; }
+.song-card:hover .song-art img { transform: scale(1.1) rotate(2deg); }

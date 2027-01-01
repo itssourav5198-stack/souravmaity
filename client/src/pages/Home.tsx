@@ -17,6 +17,7 @@ import {
   Play,
   X,
 } from "lucide-react";
+import { CountUp, Marquee, ParallaxImg, ScrollBar, TimelineLine } from "@/components/Motion";
 import CinematicHero from "@/components/CinematicHero";
 
 const navItems = [
@@ -198,9 +199,10 @@ function Reveal({ children, className = "", delay = 0 }: { children: React.React
     <motion.div
       ref={ref}
       className={className}
-      initial={{ opacity: 0, y: 30 }}
-      animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.68, delay, ease: [0.23, 1, 0.32, 1] }}
+      initial={{ opacity: 0, y: 70, rotateX: 18, scale: 0.94, filter: "blur(8px)" }}
+      animate={isInView ? { opacity: 1, y: 0, rotateX: 0, scale: 1, filter: "blur(0px)" } : {}}
+      style={{ transformPerspective: 900 }}
+      transition={{ duration: 0.9, delay, ease: [0.23, 1, 0.32, 1] }}
     >
       {children}
     </motion.div>
@@ -213,7 +215,7 @@ function SectionTitle({ index, eyebrow, title, italic }: { index: string; eyebro
       <div className="section-count">{index}</div>
       <div>
         <p className="eyebrow">{eyebrow}</p>
-        <h2>{title} <em>{italic}</em></h2>
+        <motion.h2 initial={{ x: -60, clipPath: "inset(0 100% 0 0)" }} whileInView={{ x: 0, clipPath: "inset(-10% -10% -20% 0)" }} viewport={{ once: true }} transition={{ duration: 1, ease: [0.77, 0, 0.175, 1] }}>{title} <em>{italic}</em></motion.h2>
       </div>
     </div>
   );
@@ -273,7 +275,9 @@ export default function Home() {
         <a href="#contact" onClick={closeMenu}>Get in touch <ArrowDownRight size={18} /></a>
       </div>
 
+      <ScrollBar />
       <CinematicHero />
+      <Marquee />
 
       <section id="about" className="content-section about-section">
         <Reveal><SectionTitle index="01" eyebrow="Profile" title="Creative at heart," italic="technical by craft." /></Reveal>
@@ -291,7 +295,7 @@ export default function Home() {
         </div>
         <div className="stat-strip">
           {[["5+", "Songs released"], ["40%", "Avg. engagement boost"], ["30%", "Web traffic increase"], ["2+", "Years freelancing"]].map(([value, label], index) => (
-            <Reveal className="stat" delay={index * 0.07} key={label}><strong>{value}</strong><span>{label}</span></Reveal>
+            <Reveal className="stat" delay={index * 0.07} key={label}><CountUp value={value} /><span>{label}</span></Reveal>
           ))}
         </div>
       </section>
@@ -320,6 +324,7 @@ export default function Home() {
       <section id="experience" className="content-section experience-section">
         <Reveal><SectionTitle index="04" eyebrow="Timeline" title="The work" italic="continues." /></Reveal>
         <div className="timeline">
+          <TimelineLine />
           <Reveal className="timeline-item" delay={0.24}>
             <div className="timeline-date">2026 — PRESENT</div>
             <div><h3>Chief Technical Officer</h3><p className="timeline-company">Assam Cyber Aegis Team (ACAT)</p></div>
@@ -348,7 +353,7 @@ export default function Home() {
         <div className="projects-grid">
           {webProjects.map((project, index) => <Reveal className="project-card" delay={(index % 3) * 0.06} key={project.title}>
             <a href={project.url} target="_blank" rel="noreferrer" className="project-link">
-              <div className="project-image"><img src={project.image} alt={`${project.title} project preview`} /><span>{project.label}</span></div>
+              <div className="project-image"><ParallaxImg src={project.image} alt={`${project.title} project preview`} /><span>{project.label}</span></div>
               <div className="project-info"><h3>{project.title}</h3><p>{project.description}</p><span className="project-visit">Visit project <ArrowUpRight size={16} /></span></div>
             </a>
           </Reveal>)}
