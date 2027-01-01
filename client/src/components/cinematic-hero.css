@@ -1,12 +1,12 @@
 .cine { position: relative; height: 280vh; background: #120905; color: #fdf0dc; }
 .cine-still { height: 100svh; }
 .cine-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-.cine-room, .cine-table, .cine-front { position: absolute; inset: 0; }
+.cine-room, .cine-front { position: absolute; inset: 0; }
 .cine-room { background: radial-gradient(60% 45% at 50% 52%, #6b3716 0%, #2a1408 55%, #0b0503 100%); }
-.cine-table { top: 66%; background: radial-gradient(50% 45% at 50% 12%, rgba(255,170,80,.45), transparent 70%), repeating-linear-gradient(178deg, #3a1c0b 0 9px, #2b1407 10px 23px, #45220d 24px 27px); box-shadow: inset 0 -120px 110px #080301; }
-.cine .cine-name { position: absolute; inset: auto 0 calc(32% + min(25vw, 192px, 29svh)); margin: 0; text-align: center; font: 800 min(28vw, 23svh)/.82 "Bricolage Grotesque", sans-serif; letter-spacing: -.05em; color: #fdf0dc; }
-.cine-subject { position: absolute; left: 50%; top: 68%; width: min(78vw, 600px, 90svh); translate: -50% -88%; }
-.cine-subject svg { display: block; width: 100%; overflow: visible; filter: drop-shadow(0 22px 14px rgba(0,0,0,.75)) drop-shadow(0 -2px 10px rgba(255,180,90,.35)); }
+.cine .cine-name { position: absolute; inset: auto 0 calc(min(120vw, 72svh) * .86); margin: 0; text-align: center; font: 800 min(28vw, 18svh)/.82 "Bricolage Grotesque", sans-serif; letter-spacing: -.05em; color: #fdf0dc; }
+.cine-subject { position: absolute; left: 50%; bottom: 0; width: min(120vw, 72svh); translate: -50% 0; transform-origin: 55% 25%; filter: drop-shadow(0 0 22px rgba(255,160,70,.45)); }
+.cine-subject img { display: block; width: 100%; height: auto; max-width: none; -webkit-mask-image: linear-gradient(#000 65%, transparent 98%); mask-image: linear-gradient(#000 65%, transparent 98%); }
+.cine-stage::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, #0b0503 92%); pointer-events: none; }
 .cine-front { pointer-events: none; color: #c9712f; font: 700 clamp(48px, 9vw, 130px)/1 sans-serif; }
 .cine-front span { position: absolute; filter: blur(6px); opacity: .75; animation: cine-float 6s ease-in-out infinite alternate; }
 .cine-front span:nth-child(1) { left: 4%; top: 56%; }
@@ -14,9 +14,9 @@
 .cine-front span:nth-child(3) { right: 8%; top: 40%; font-size: .6em; filter: blur(3px); animation-delay: -4s; }
 .cine-front span:nth-child(4) { left: 14%; top: 82%; filter: blur(5px); animation-delay: -1s; }
 @keyframes cine-float { to { translate: 0 -22px; rotate: 12deg; } }
-.cine-foot { position: absolute; left: 5vw; right: 5vw; bottom: calc(28px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.cine-foot { z-index: 2; position: absolute; left: 5vw; right: 5vw; bottom: calc(28px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .cine-foot p { margin: 0; font-size: 13px; }
 .cine-foot strong { display: block; font-size: 24px; }
 .cine-foot a { padding: 13px 24px; border-radius: 99px; background: #f2b33d; color: #1c0d04; font-weight: 700; }
-.cine-line { position: absolute; left: 6vw; top: 14%; max-width: 12ch; margin: 0; font: 800 clamp(40px, 7vw, 96px)/1 "Bricolage Grotesque", sans-serif; letter-spacing: -.03em; text-shadow: 0 3px 24px #000; }
+.cine-line { z-index: 2; position: absolute; left: 6vw; bottom: 10%; max-width: 12ch; margin: 0; font: 800 clamp(40px, 7vw, 96px)/1 "Bricolage Grotesque", sans-serif; letter-spacing: -.03em; text-shadow: 0 3px 24px #000; }
 @media (prefers-reduced-motion: reduce) { .cine-front span { animation: none; } }
