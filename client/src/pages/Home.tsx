@@ -402,7 +402,7 @@ export default function Home() {
         <Reveal className="domain-note" delay={0.12}><span>Website running charge</span><strong>.com service — ₹3,001 / year</strong><p>Includes annual domain registration and renewal.</p></Reveal>
       </section>
 
-      <Scene word="Hello" img="/images/me-cutout.webp" cut />
+      <Scene word="Hello" img="/images/me-hello.webp" cut />
 
       <section id="contact" className="contact-section">
         <Reveal><p className="eyebrow">Contact / 09</p><h2>Have a brief?<br /><em>Let&apos;s make it move.</em></h2></Reveal>
