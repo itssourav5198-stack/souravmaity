@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <link rel="icon" type="image/png" href="/images/me_8412c43d.png" />
+    <meta name="description" content="Sourav Maity — web designer, songwriter, AI creator and digital artist based in Gurgaon, India." />
+    <meta name="theme-color" content="#0a0a0a" />
+    <title>Sourav Maity — Creative Archive</title>
+  </head>
+  <body>
+    <!-- Counter preloader with work images -->
+    <style>
+      @font-face { font-family: SMIntro; font-style: italic; font-weight: 700; src: url(/fonts/sm-intro.woff2) format("woff2"); }
+      #sm-pre { position: fixed; inset: 0; z-index: 99999; background: #0a0a0a; color: #f1f0ec; overflow: hidden; transition: transform .8s cubic-bezier(.76,0,.24,1); }
+      #sm-pre.out { transform: translateY(-100%); }
+      #sm-pre .shot { position: absolute; left: 50%; top: 45%; width: min(62vw, 320px); aspect-ratio: 4/5; transform: translate(-50%,-50%); }
+      #sm-pre img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; }
+      #sm-pre img.on { opacity: 1; }
+      #sm-pre b { position: absolute; left: 5vw; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); font: italic 700 clamp(112px, 28vw, 220px)/1 SMIntro, serif; font-variant-numeric: lining-nums tabular-nums; }
+      #sm-pre span { position: absolute; right: 5vw; bottom: calc(44px + env(safe-area-inset-bottom, 0px)); font: 500 11px "Space Grotesk", sans-serif; letter-spacing: .3em; }
+      #sm-pre i { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: #f1f0ec; transform-origin: left; transform: scaleX(0); }
+    </style>
+    <script>
+      (function () {
+        try {
+          if (sessionStorage.getItem("sm-intro")) return;
+          sessionStorage.setItem("sm-intro", "1");
+        } catch (e) {}
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        var el = document.createElement("div");
+        el.id = "sm-pre";
+        el.setAttribute("aria-hidden", "true");
+        var html = '<div class="shot">';
+        for (var i = 1; i <= 6; i++) html += '<img alt="" src="/images/intro/' + i + '.webp">';
+        el.innerHTML = html + "</div><b>0</b><span>SOURAV MAITY</span><i></i>";
+        document.body.appendChild(el);
+
+        var imgs = el.querySelectorAll("img"), num = el.querySelector("b"), bar = el.querySelector("i");
+        var start, last = -1, done = false;
+        function end() {
+          if (done) return;
+          done = true;
+          el.classList.add("out");
+          setTimeout(function () { el.remove(); }, 850);
+        }
+        el.addEventListener("click", end);
+        setTimeout(end, 5000);
+
+        function tick(t) {
+          if (done) return;
+          if (!start) start = t;
+          var p = Math.min(1, (t - start) / 2400);
+          var e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+          num.textContent = Math.round(e * 100);
+          bar.style.transform = "scaleX(" + e + ")";
+          var f = Math.floor((t - start) / 180) % imgs.length;
+          if (f !== last && imgs[f].complete) {
+            if (last >= 0) imgs[last].classList.remove("on");
+            imgs[f].classList.add("on");
+            last = f;
+          }
+          if (p < 1) requestAnimationFrame(tick); else setTimeout(end, 250);
+        }
+        requestAnimationFrame(tick);
+      })();
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script defer src="%VITE_ANALYTICS_ENDPOINT%/umami" data-website-id="%VITE_ANALYTICS_WEBSITE_ID%"></script>
+  </body>
+</html>
