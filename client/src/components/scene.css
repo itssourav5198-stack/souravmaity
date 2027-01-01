@@ -21,3 +21,15 @@
 .is-cut .scene-word { margin-top: 45svh; }
 .content-section h2, .content-section h3, .content-section strong, .price-card h3, .price-card strong, .price-card .price-tier, .price-card .text-action { color: #fdf0dc !important; }
 .content-section h2 em { color: #e39a52; }
+
+/* soft, line-free exit from each scene */
+.scene-subject.cut { -webkit-mask-image: linear-gradient(#000 72%, transparent 99%); mask-image: linear-gradient(#000 72%, transparent 99%); }
+.scene-stage::before { content: ""; position: absolute; inset: 80% 0 0; z-index: 3; pointer-events: none; background: linear-gradient(transparent, #0b0503 92%); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); -webkit-mask-image: linear-gradient(transparent, #000 60%); mask-image: linear-gradient(transparent, #000 60%); }
+.content-section, .contact-section, .education-section, .footer { background: #0b0503 !important; }
+.skills-section, .projects-section, .founder-section, .pricing-section { background: radial-gradient(80% 500px at 50% 45%, #2a1408, transparent 70%), #0b0503 !important; }
+
+/* contact and footer text was dark on dark */
+.contact-section, .contact-section h2, .contact-section p, .contact-section a, .contact-section span, .contact-section svg, .contact-details div, .footer, .footer a, .footer p, .footer span { color: #fdf0dc !important; }
+.contact-section h2 em { color: #e39a52 !important; }
+.contact-section small, .contact-section .eyebrow { color: #cdb9a0 !important; }
+.contact-details a, .contact-details div { border-color: rgba(253,240,220,.2) !important; }

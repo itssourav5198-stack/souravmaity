@@ -16,7 +16,7 @@ export default function Scene({ word, img, cut }: { word: string; img: string; c
       <div className="scene-stage">
         <motion.img className="scene-bg" src={img} alt="" style={still ? {} : { scale: zoom }} />
         <motion.div className="scene-word" style={still ? {} : { x: slide }}>{word}</motion.div>
-        <motion.img className={cut ? "scene-subject cut" : "scene-subject"} src={img} alt="" style={still ? {} : { scale: zoom, rotateX: tilt, transformPerspective: 900 }} />
+        <motion.img className={cut ? "scene-subject cut" : "scene-subject"} src={img} alt="" style={still ? {} : { scale: zoom, rotateX: tilt, transformPerspective: 900, originY: cut ? 1 : 0.5 }} />
         <motion.div className="scene-near" style={still ? {} : { y: near }}><span>✦</span><span>♪</span><span>&lt;/&gt;</span></motion.div>
       </div>
     </div>
